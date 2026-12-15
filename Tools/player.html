@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<link rel="icon" href="data:,"><title>Glowtrail · Pip’s Wildwood Adventure</title>
+<meta name="theme-color" content="#123748">
+<style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#123748;color:ivory}
+canvas{display:block;width:100vw;height:100dvh;touch-action:none;user-select:none;outline:none}
+main{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none;font:bold 1.35rem system-ui}
+h1{margin:0 0 8px;color:#ffdf71;letter-spacing:-2px}progress{margin:auto;accent-color:#ffd455;width:240px}
+</style></head>
+<body>
+<canvas aria-label="Glowtrail. Tap the ground, or walk with the arrow keys or WASD. Shift to dash, F to glide, N for sky friends, E to find a light, K for the market, H for home, I for the pack, R for the river, Space to interact. Use keys one, two or three, space to listen, M for the map, B for your word book, T for the story maker, Escape or P to pause." tabindex="0"></canvas>
+<main><h1>Glowtrail</h1><progress max="56"></progress></main>
+<script>
+(async()=>{
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d',{alpha:false}),
+ progress=document.querySelector('progress'),storageKey='glowtrail.7';
+let audio,bank,voice,music,mouseX=-1,mouseY=-1,last=0,rev=0,playing=false,started=false;
+function resize(){
+ const scale=Math.min(2,window.devicePixelRatio||1,2560/Math.max(innerWidth,innerHeight));
+ canvas.width=Math.round(canvas.clientWidth*scale);canvas.height=Math.round(canvas.clientHeight*scale);
+ ctx.imageSmoothingQuality='medium';
+}
+addEventListener('resize',resize);resize();
+const srcs=@FILES@;
+const art=srcs.map(src=>{const im=new Image;im.src=src;return im});
+const cache=new Map;
+function colored(i,color){
+ const src=art[i];if(color===0xffffff)return src;
+ const key=color*64+i;
+ if(cache.has(key))return cache.get(key);
+ const surface=document.createElement('canvas');surface.width=src.width;surface.height=src.height;
+ const g=surface.getContext('2d');
+ g.drawImage(src,0,0);g.globalCompositeOperation='source-in';g.fillStyle='#'+color.toString(16).padStart(6,'0');g.fillRect(0,0,src.width,src.height);
+ cache.set(key,surface);return surface;
+}
+function draw(q,ints,n,jump){
+ for(let k=0;k<n*jump;k+=jump){
+  const im=colored(ints[k],ints[k+10]),x=q[k+1],y=q[k+2],w=q[k+3],h=q[k+4],flip=q[k+7]<0;
+  const sx=(q[k+5]+(flip?q[k+7]:0))*im.width,sy=q[k+6]*im.height,sw=Math.abs(q[k+7])*im.width,sh=q[k+8]*im.height;
+  ctx.globalAlpha=q[k+11];
+  if(q[k+9]||flip){
+    ctx.save();ctx.translate(x+w/2,y+h/2);ctx.rotate(q[k+9]*Math.PI/180);if(flip)ctx.scale(-1,1);
+    ctx.drawImage(im,sx,sy,sw,sh,-w/2,-h/2,w,h);ctx.restore();
+  }else ctx.drawImage(im,sx,sy,sw,sh,x,y,w,h);
+ }
+}
+function enable(){
+ started=true;
+ if(!window.AudioContext)return;
+ if(!audio)audio=new AudioContext();
+ if(audio.state==='suspended')audio.resume().catch(()=>{});
+}
+function play(id,v=false,loop=false){
+ if(id===-1)return;
+ if(v&&voice){voice.stop();voice=null}
+ if(!audio||!bank||id<0)return;
+ const pos=512+4*id, start=bank.getUint32(pos,true),end=bank.getUint32(pos+4,true);
+ const b=audio.createBuffer(1,end-start,16000),out=b.getChannelData(0);
+ for(let i=start;i<end;i++)out[i-start]=bank.getInt16(2*bank.getUint8(i),true)/32768;
+ const source=audio.createBufferSource();source.buffer=b;source.loop=loop;
+ source.connect(audio.destination);source.start();
+ if(v)voice=source;if(loop)music=source;
+}
+const instance=await WebAssembly.instantiate(await (await fetch('@WASM@')).arrayBuffer(),{});
+const g=instance.instance.exports;
+const images=Promise.all(art.map(im=>im.decode().then(()=>progress.value++)));
+const tracks=fetch('@SOUND@').then(r=>r.arrayBuffer()).then(b=>{bank=new DataView(b);progress.value++});
+await Promise.all([images,tracks]);
+const bytes=new Uint8Array(g.memory.buffer);
+try{
+ const raw=localStorage.getItem(storageKey)||localStorage.getItem('glowtrail.6')||localStorage.getItem('glowtrail.5');
+ if(raw){const b=atob(raw);if(b.length===g.bytes() || b.length===1188 || b.length===1048)bytes.set(Uint8Array.from(b,c=>c.charCodeAt(0)),g.storage());}
+}catch{}
+g.start();
+function pointer(e){
+ mouseX=e.clientX*canvas.width/canvas.clientWidth;mouseY=e.clientY*canvas.height/canvas.clientHeight;
+}
+canvas.addEventListener('pointermove',pointer);
+canvas.addEventListener('pointerleave',()=>mouseX=mouseY=-1);
+canvas.addEventListener('pointerdown',e=>{
+ if(!e.isPrimary||e.button!==0)return;
+ pointer(e);enable();g.tap(mouseX,mouseY);
+ if(e.pointerType!=='mouse')mouseX=mouseY=-1;
+});
+const held=new Set();
+const motion={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1],a:[-1,0],d:[1,0],w:[0,-1],s:[0,1]};
+function steer(){
+ let x=0,y=0;
+ for(const k of held){x+=motion[k][0];y+=motion[k][1];}
+ g.steer(Math.sign(x),Math.sign(y));
+}
+addEventListener('blur',()=>{held.clear();steer()});
+addEventListener('keyup',e=>{held.delete(e.key.length===1?e.key.toLowerCase():e.key);steer()});
+addEventListener('keydown',e=>{
+ if(e.altKey||e.metaKey||e.ctrlKey||e.repeat)return;
+ const name=e.key.length===1?e.key.toLowerCase():e.key;
+ if(Object.hasOwn(motion,name)){e.preventDefault();enable();held.add(name);steer();}
+ const k=({'1':1,'2':2,'3':3,' ':32,'Escape':27,'m':77,'b':66,'t':83,'h':72,'i':73,'r':82,'Enter':13,'p':27,'f':70,'e':69,'n':78,'k':75,'Shift':16,'ArrowRight':39,'ArrowLeft':37})[name];
+ if(k){e.preventDefault();enable();g.key(k);}
+});
+function frame(now){
+ const n=g.render(last?(now-last)/1000:0,canvas.width,canvas.height,mouseX,mouseY);last=now;
+ const arr=new Float32Array(g.memory.buffer,g.commands(),n*g.stride()),ints=new Uint32Array(arr.buffer,arr.byteOffset,arr.length);
+ // Render the native command list. Only the image index and RGB fields are integers.
+ const stride=g.stride();
+ draw(arr,ints,n,stride);
+ canvas.style.cursor=g.at(mouseX,mouseY)?'pointer':'default';
+ if(rev!==g.revision()){
+   rev=g.revision();
+   try{localStorage.setItem(storageKey,btoa(String.fromCharCode(...bytes.subarray(g.saving(),g.saving()+g.bytes()))))}catch{}
+ }
+ if(started){play(g.sound(1),true);play(g.sound(0));}
+ const shouldPlay=started&&!!g.music()&&!document.hidden;
+ if(shouldPlay!==playing){playing=shouldPlay;if(playing)play(603,false,true);else if(music){music.stop();music=null}}
+ requestAnimationFrame(frame);
+}
+document.addEventListener('visibilitychange',()=>{if(audio){if(document.hidden)audio.suspend();else audio.resume().catch(()=>{})}});
+document.querySelector('main').remove();
+requestAnimationFrame(frame);
+})().catch(err=>{console.error(err);document.querySelector('main').textContent='Glowtrail could not load. Reload to try again.'})
+</script></body></html>

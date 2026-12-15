@@ -1,0 +1,20 @@
+GLOWTRAIL    /    Pip's Wildwood Adventure    /    Unreal Engine 5.5
+
+1. Extract the whole ZIP to a short path such as C:\Games. Keep the subfolders together.
+2. Use Unreal Engine 5.5 and Visual Studio 2022 with the Game development with C++ workload, MSVC v143 and a Windows SDK compatible with UE 5.5.
+3. Close any earlier copy. Double-click Open-Glowtrail.bat. It builds the game module and opens the project. If prompted, paste the location of UE_5.5, such as D:\Epic Games\UE_5.5.
+   You can also open Glowtrail.uproject directly and let Unreal rebuild the module.
+4. Press Play and click in the game. Choose Standalone Game for a separate window.
+
+An empty viewport before Play is expected. This is a native C++ 2D game. Unreal draws it at runtime on the engine Entry map. Game code is in Source\Glowtrail. The PNGs and audio bank in Content\Trail are loaded from files at startup.
+
+THINGS TO TRY
+
+* Click the blue egg marked Fly. Collect s, u, n. Finish sun, cat and fish to hatch Pipkin. Press F to land. Press N to travel to another egg.
+* Click the ground or move with WASD. Tap Shift while moving for a dash. Use E to find the first firefly. Catch three in one place, then look for lanterns. K opens the market.
+* Find Poppy's hat and return it. H takes Pip home. Move the bed, choose an outfit or pin a picture from the garden. Stop Play and launch again to check your save.
+* M opens the map. I opens the pack. Try R for the river, B for the book and T for a story. P pauses and goes back. Escape can stop the editor play session.
+
+If Play opens a different level, check Project Settings > Maps & Modes. The game uses /Engine/Maps/Entry and GlowtrailGameMode. For build errors, keep the first error message. For runtime errors, check Saved\Logs\Glowtrail.log.
+
+Test status: the game logic was tested independently of Unreal and in the browser. This archive is source for an engine build. The Unreal editor and Windows launcher could not be run on the Linux development computer.

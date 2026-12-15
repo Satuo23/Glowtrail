@@ -1,0 +1,36 @@
+sun bell|Wake the sun, then ring the bell.
+cat log|Lead the cat to the log.
+hen egg|Help the hen find her egg.
+dog hat cup|Bring the dog a hat and a cup.
+bug web bat|Save the bug from the web and the bat.
+fox fish pot|Help the fox put fish in the pot.
+bee rose|Guide the bee to the rose.
+snail leaf|Put the snail on a leaf.
+bird nest|Bring the bird to its nest.
+rabbit carrot cake|Help the rabbit make carrot cake.
+frog tree kite|Show the frog the tree with a kite.
+pear grape peach|Pack a pear, a grape and a peach.
+boat island|Sail the boat to the island.
+turtle beach|Guide the turtle to the beach.
+crab shell|Find the crab a shell.
+seal rock wave|Get the seal on a rock before the wave.
+dolphin ship whale|Lead the dolphin past the ship to the whale.
+rope anchor boat|Tie the rope to the anchor on the boat.
+mouse cheese|Give the mouse some cheese.
+horse corn|Feed the horse some corn.
+squirrel mushroom|Hide the squirrel by a mushroom.
+goat truck pie|Get the goat off the truck with a pie.
+cow sheep tractor|Lead the cow and sheep to the tractor.
+basket honey cherry|Fill the basket with honey and a cherry.
+bear tent|Help the bear find a tent.
+deer pine|Show the deer a pine tree.
+snowman sled|Pull the snowman on a sled.
+penguin scarf gloves|Give the penguin a scarf and gloves.
+wolf mountain snow|Lead the wolf up the mountain to the snow.
+compass castle fire|Use the compass to find the castle fire.
+owl book|Bring the owl a book.
+rocket moon|Fly the rocket to the moon.
+spider lamp|Guide the spider to the lamp.
+dragon crown gem|Find the dragon a crown with a gem.
+unicorn rainbow star|Ride the unicorn over the rainbow to a star.
+feather balloon planet|Lift a feather in a balloon to a planet.

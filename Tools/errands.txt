@@ -1,0 +1,36 @@
+hat|I lost my hat! Can you find it?|My ears fit perfectly!
+bell|Find my bell to call the band.|Ding! Here they come.
+log|We need a log to sit on.|A seat for two!
+cup|Find a cup for berry juice.|Sip, sip. So sweet!
+pen|Bring a pen to write a song.|I wrote a song about Pip!
+pot|Find a pot for our soup.|The forest feast is ready!
+apple|Bring an apple for my pie.|What a crunchy apple!
+rose|Find a rose for the table.|It smells like spring!
+kite|Fetch my kite before it flies away.|My kite is safe!
+carrot|Can you find a carrot for my friend?|One happy bunny!
+seed|Bring a seed for my garden.|A tiny sprout at last!
+cake|Find the cake for the party.|Save a slice for Pip!
+shell|Find a shell that sings.|I can hear the sea!
+map|Bring me a map of the bay.|A route to the lighthouse!
+key|Find my little gold key.|The boat shed is open!
+rope|Bring a rope to tie the boat.|A perfect knot!
+anchor|Find an anchor to stop us drifting.|Now we can stay for lunch!
+drum|Bring a drum for our sea song.|The waves keep the beat!
+corn|Bring corn for the hens.|Cluck! They love it!
+basket|Find a basket for my harvest.|A basket big enough for two!
+pumpkin|Find a pumpkin for my lantern.|Look at that glowing grin!
+honey|Find the honey for my toast.|A sweet sticky treat!
+boot|I lost a boot in the mud.|Now my toes are dry!
+pie|Bring my pie to the picnic.|Everyone gets a slice!
+scarf|Find my scarf. My neck is cold!|Warm and snug!
+sled|Find a sled to ride downhill.|Race you to the bottom!
+gloves|Bring my gloves for a snowball game.|Warm flippers at last!
+tent|Find a tent for our camp.|A cozy place to sleep!
+compass|Bring a compass to find north.|I know the way home!
+socks|Fetch dry socks for my feet.|Time for a happy dance!
+gem|Find a gem to light my cave.|The cave sparkles!
+feather|Bring a feather for my quill.|It writes in silver!
+book|Find my book of moon songs.|My favorite story!
+crown|Bring the crown for the play.|I can be the king!
+violin|Find a violin for my song.|The stars are dancing!
+lantern|Find a lantern to guide us home.|Look! The path is glowing.
