@@ -1,11 +1,15 @@
 # Glowtrail
 ## Pip's Wildwood Adventure
 
+**[Play Glowtrail in your browser](https://glowtrail-wildwood.sprightlyblanket32.chatgpt.site)** · [Download the Unreal project](https://github.com/Satuo23/Glowtrail/archive/refs/heads/main.zip)
+
+Click the egg marked **Fly** in Fern Falls to meet your first sky friend. Your game saves in this browser on this device.
+
 A 2D English reading adventure for ages 6–9. Play as Pip the fox, help animal friends, collect lost treasures and make a cottage your own. All six areas are open from the start. Follow the paths between Fern Falls, Bloom Bend, Shell Bay, Honey Hill, Frost Peak and Star Hollow, or tap the wooden place sign to travel straight there.
 
 ![Pip meets Poppy near the cottage at Fern Falls](Screenshots/Fern-Falls.png)
 
-**For PC players** — [Download the Unreal Engine 5.5 project](https://github.com/Satuo23/Glowtrail/archive/refs/heads/main.zip), extract it, and follow [the PC guide](START%20HERE%20-%20PC.txt).
+**For PC players** — Extract the project and follow [the Unreal Engine 5.5 setup guide](START%20HERE%20-%20PC.txt).
 
 ### Sky friends
 
